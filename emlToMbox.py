@@ -37,7 +37,7 @@ def main(arguments):
             print("Detected directory as input, using directory mode")
         count = 0
         for filename in os.listdir(infile_name):
-            if filename.split(".")[-1] == "emlx":
+            if filename.split(".")[-1] == "eml":
                 try:
                     fi = open(os.path.join(infile_name, filename), "r")
                 except:
