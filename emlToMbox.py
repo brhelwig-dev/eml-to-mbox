@@ -29,8 +29,8 @@ def main(arguments):
         print("Input is:  " + infile_name)
         print("Output is: " + dest_name)
 
-    dest_mbox = mailbox.mbox(dest_name, create=True)  # if dest doesn't exist create it
-    dest_mbox.lock()  # lock the mbox file
+    dest_mbox = mailbox.mbox(dest_name, create=True)
+    dest_mbox.lock()
 
     if os.path.isdir(infile_name):
         if debug:
@@ -62,12 +62,11 @@ def main(arguments):
         addFileToMbox(fi, dest_mbox)
         fi.close()
 
-    dest_mbox.close()  # close/unlock the mbox file
+    dest_mbox.close()  # also unlocks
     return 0
 
 
 def addFileToMbox(fi, dest_mbox):
-    # Any additional preprocessing logic goes here...
     try:
         dest_mbox.add(fi)
     except:
