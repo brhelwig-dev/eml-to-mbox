@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
 """ Converts a directory full of .eml files to a single Unix "mbox" file.
-This is similar to http://www.cosmicsoft.net/emlxconvert.html
 
 Accepts as input either an individual .eml file or a directory containing one
 or more .eml files.
@@ -39,7 +38,7 @@ def main(arguments):
         for filename in os.listdir(infile_name):
             if filename.split(".")[-1] == "eml":
                 try:
-                    fi = open(os.path.join(infile_name, filename), "r")
+                    fi = open(os.path.join(infile_name, filename), "rb")
                 except:
                     sys.stderr.write("Error while opening " + filename + "\n")
                     dest_mbox.close()
@@ -54,7 +53,7 @@ def main(arguments):
         if debug:
             print("Detected .eml file as input, using single file mode")
         try:
-            fi = open(infile_name, "r")
+            fi = open(infile_name, "rb")
         except:
             sys.stderr.write("Error while opening " + infile_name + "\n")
             dest_mbox.close()
