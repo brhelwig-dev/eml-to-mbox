@@ -1,0 +1,17 @@
+{
+  "name": "eml-to-mbox",
+  "build": { "dockerfile": "Containerfile" },
+  "remoteUser": "dev",
+  "updateRemoteUserUID": false,
+  "runArgs": [
+    "--userns=keep-id:uid=1000,gid=1000",
+    "--cap-drop=all",
+    "--security-opt=no-new-privileges"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/eml-to-mbox,type=bind",
+  "workspaceFolder": "/workspaces/eml-to-mbox",
+  "mounts": [
+    "source=${localWorkspaceFolder}/.devcontainer,target=/workspaces/eml-to-mbox/.devcontainer,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.git,target=/workspaces/eml-to-mbox/.git,type=bind,readonly"
+  ]
+}
